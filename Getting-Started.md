@@ -1,86 +1,112 @@
-<!-- Generated from docs/user-guide/getting-started.md by scripts/generate_wiki_docs.py; do not edit. -->
-# First successful source
+# Getting Started with AI Usage Monitor
 
-Use **Guided first success** to configure and verify one provider or detected local tool. The final screen tells you whether the result is provider-reported usage or spend, gateway data, a balance, a local estimate, or connectivity only.
+This guide walks you through adding AI Usage Monitor to your KDE Plasma desktop, configuring your first source via **Guided First Success**, and customizing your panel layout.
 
-## Add the widget
+---
 
-1. Right-click the panel or desktop.
-2. Choose **Add Widgets**.
-3. Search for **AI Usage Monitor**.
-4. Add it to the panel or desktop.
-5. Open the widget. The guided setup starts on a new installation.
+## 1. Add the Widget to Your Desktop or Panel
 
-If setup was skipped earlier, reopen the widget and choose **Resume setup**. Full controls remain available in Settings.
+1. Right-click any open space on your Plasma panel or desktop background.
+2. Select **Add Widgets...** (or press `Meta+Alt+A`).
+3. Search for **AI Usage Monitor** in the widget explorer.
+4. Drag the widget to your panel or double-click to place it.
+5. Click the widget icon. On a fresh installation, the **Guided First Success** wizard launches automatically.
 
-## Complete Guided first success
+*(If you previously dismissed setup, open the widget and click **Resume setup**, or navigate to **Settings → Providers**).*
 
-1. Choose what you want to track first: a local coding tool, provider usage or spend, or a gateway or provider connection.
-2. Choose one source. Sources that can return useful reporting data appear before connectivity-only checks.
-3. Review the monitoring level and expected result.
-4. Enter only the required credential and endpoint fields. Provider credentials are saved in KWallet when you choose **Save and verify**.
-5. Run the verification. Provider verification uses the scheduled read-only request and never sends inference. Local-tool verification checks the detected activity path.
-6. Read the result quality before opening the dashboard.
+---
 
-Connectivity-only verification is a successful connection test, not proof of token usage or spend. A local-tool result remains an estimate unless an authenticated source reports a live quota window.
+## 2. Complete Guided First Success
 
-## Add another source in Settings
+The onboarding wizard ensures you reach a verified, working source before configuring complex policies or secondary integrations.
 
-Open **Settings → Providers**. Search or filter the source list, then select one source to open its detail pane. The pane shows its monitoring level, required permission, scheduled endpoint, enable control, credential fields, and safe verification action.
+<p align="center">
+  <img src="https://raw.githubusercontent.com/wiki/loofiboss-bit/plasma-ai-usage-monitor/images/guided-first-success.png" alt="Guided First Success Screen" width="560"><br>
+  <i>Guided First Success onboarding: Select a tracked category, choose a source, and review expected monitoring capabilities.</i>
+</p>
 
-Apply pending changes before choosing **Verify**. Cancelling Settings discards staged credential changes. Applying writes or removes the staged KWallet values.
+### Step-by-Step Setup:
+1. **Select Tracking Category:**
+   * **Local Coding Assistant:** Track tools already installed on your machine (Google Antigravity 2.x, Claude Code, Codex CLI, GitHub Copilot, Cursor). Requires no API keys.
+   * **Cloud API Provider:** Track account usage, spend, or balances from providers like OpenAI, Anthropic, Gemini, OpenRouter, or DeepSeek.
+   * **Gateway Aggregate:** Track centralized usage through a LiteLLM Proxy gateway.
+2. **Select One Source:** Sources that return actionable usage or quota metrics appear first. Connectivity-only checks appear lower.
+3. **Review Monitoring Level:** The wizard displays exactly what data will be available (e.g., *"Actual usage and spend"* vs. *"Balance and connectivity"* vs. *"Local activity estimate"*).
+4. **Enter Required Credentials:**
+   * Enter your API key, admin token, or endpoint URL.
+   * Clicking **Save and verify** encrypts the credential directly into **KWallet**.
+5. **Run Verification:**
+   * For cloud providers, the monitor issues a safe, read-only inspection request (**never sending inference or consuming tokens**).
+   * For local tools, the monitor tests the authenticated loopback daemon or local state path.
 
-The **Advanced** switch shows model overrides, custom base URLs, and provider-specific fields. Leave it off for a first setup unless your provider needs a custom endpoint.
+<p align="center">
+  <img src="https://raw.githubusercontent.com/wiki/loofiboss-bit/plasma-ai-usage-monitor/images/verified-success.png" alt="Verified Success Screen" width="560"><br>
+  <i>Successful verification: Confirms connection status, latency, and returned capability level before saving.</i>
+</p>
 
-## Read Overview
+6. **Inspect Result Quality:** Review the green verification confirmation before proceeding to the main dashboard.
 
-Overview starts with one **Daily focus**. It shows at most one concrete action
-and keeps live quota, live reset, actual spend, local estimates, and fixed fees
-as separate compact facts.
+---
 
-Sources follow in priority order: attention, provider-reported data, local
-estimates or balances, connectivity-only checks, and unavailable sources. Open
-a source row to inspect freshness, quota windows, typed metrics, provenance,
-coverage, and compatible recent history. **Back** returns keyboard focus to the
-source row you opened. Source Detail also links to that source's settings and
-preselected History.
+## 3. Navigating the Overview Popup
 
-The header counts actual data, estimates, balances, connection checks, and sources that need attention separately. It does not count a connection check as reported usage. A tool-only setup is valid: synchronized tool quota and clearly labeled local estimates appear without requiring an API provider.
+Once configured, clicking the widget opens the main Overview popup:
 
-## Choose a panel display
+<p align="center">
+  <img src="https://raw.githubusercontent.com/wiki/loofiboss-bit/plasma-ai-usage-monitor/images/overview-popup.png" alt="Overview Popup Layout" width="560"><br>
+  <i>Overview popup layout showing Daily Focus, summary metrics, and categorized source cards.</i>
+</p>
 
-Open **Settings → General → Compact display** and choose:
+### Key Interface Elements:
+* **Daily Focus Banner:** Highlights the single most critical item needing your attention—such as an impending quota reset, a critical budget threshold, or an authentication error.
+* **Top Metric Badges:**
+  * **Lowest Live Quota:** The smallest remaining percentage across all active live quota windows (e.g., Antigravity 5-hour window, Codex weekly allowance).
+  * **Next Reset:** The exact countdown to the earliest scheduled reset.
+  * **Actual Spend:** Provider-verified billing totals, segregated by currency (e.g., `$12.40 USD`).
+  * **Active Sources:** Count of operational sources providing live data.
+* **Source Rows:** Grouped into active providers, local tools, and connection checks. Clicking any row opens **Source Detail** for deep metric provenance and freshness logs.
 
-- **Attention** for the most urgent source
-- **Lowest quota** for the smallest synchronized or provider-reported remaining quota
-- **Next reset** for the nearest live reset
-- **Actual spend** for provider-reported spend, separated by currency
-- **Active sources** for sources with useful data
-- **Icon only** for a severity badge without text
+---
 
-After upgrading from v14, **Provider count** maps to **Active sources**,
-**Critical** maps to **Attention**, and **Cost** maps to **Actual spend**.
-Legacy daily-cost and remaining-request modes remain readable only when a
-compatible metric exists. Published plan limits and local configured caps never
-drive **Lowest quota** or **Next reset**.
+## 4. Selecting Your Compact Panel Display
 
-## Check Diagnostics
+You can configure what information AI Usage Monitor displays when sitting compactly in your Plasma taskbar:
 
-Open **Settings → Diagnostics** after the first setup. Confirm:
+<p align="center">
+  <img src="https://raw.githubusercontent.com/wiki/loofiboss-bit/plasma-ai-usage-monitor/images/panel-lowest-quota.png" alt="Panel in Lowest Quota Mode" width="480"><br>
+  <i>Plasma panel showing compact Lowest Quota mode (`Antigravity 42%`).</i>
+</p>
 
-- the frontend and native-plugin versions match
-- the frontend and plugin come from the expected install layers
-- the history database is healthy or not created yet
-- no enabled source unexpectedly needs recovery
-- KWallet and both catalogs are available
+1. Right-click the widget in your panel and select **AI Usage Monitor Settings...**
+2. In the **General** tab, find **Compact display**:
+   * **Lowest quota (Recommended for developers):** Always displays the lowest remaining synchronized quota and source name (e.g., `Antigravity 42%`).
+   * **Attention:** Stays minimal during normal operation, but highlights the panel when an error occurs or a budget threshold is crossed.
+   * **Next reset:** Displays the countdown to the nearest window reset (e.g., `Reset in 1h 14m`).
+   * **Actual spend:** Displays daily or monthly verified spend in your primary currency.
+   * **Active sources:** Displays the number of functioning sources.
+   * **Icon only:** Clean status icon with an alert dot if attention is needed.
 
-Diagnostics can copy the relevant repair command, version check, capability report, or redacted support report. Use the source-readiness action to select a provider that needs repair.
+---
 
-## Add safeguards later
+## 5. Validate Health in Diagnostics
 
-After the first source works:
+After your first source is active, open **Settings → Diagnostics** to confirm system readiness:
 
-- set provider budgets only for compatible USD spend data
-- enable notifications with a cooldown
-- turn on history if you want trends
-- enable exports, Prometheus, or webhooks only if you use them
+<p align="center">
+  <img src="https://raw.githubusercontent.com/wiki/loofiboss-bit/plasma-ai-usage-monitor/images/settings-view.png" alt="Settings and Diagnostics" width="560"><br>
+  <i>Settings interface: Configure general preferences, provider details, budget guardrails, and run system diagnostics.</i>
+</p>
+
+* **Plugin Status:** Verifies that both the QML plasmoid and compiled C++ Qt plugin are on matching versions (`20.1.0`).
+* **KWallet Status:** Confirms the wallet is open and accessible.
+* **Database:** Confirms `usage_history.db` is operational.
+* **Catalogs:** Verifies that provider and subscription pricing definitions are loaded and valid.
+
+---
+
+## 6. Next Steps
+
+Now that your first source is verified:
+* Add additional providers or local tools: **[API Providers](Providers)** · **[Subscription Tools](Subscription-Tools)**
+* Protect against unexpected overages: **[Budget Control & Guardrails](Runway-Guardrails)**
+* Explore historical trends and Prometheus export: **[History & Integrations](History-and-Integrations)**

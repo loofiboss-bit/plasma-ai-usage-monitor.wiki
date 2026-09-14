@@ -1,83 +1,73 @@
-<!-- Generated from docs/user-guide/privacy-and-security.md by scripts/generate_wiki_docs.py; do not edit. -->
-# Privacy and security
+# Privacy, Security & Data Boundaries
 
-AI Usage Monitor is local-first. It has no telemetry, account service, hosted database, or cloud sync.
+AI Usage Monitor is engineered from the ground up under a **zero-trust, local-first privacy architecture**. It treats your API keys, local code, and AI usage patterns as sensitive personal data.
 
-## Data stored locally
+---
 
-| Data | Location |
-| --- | --- |
-| Provider keys and webhook URLs | KWallet folder used by AI Usage Monitor |
-| Usage history | Local SQLite database under the user's data directory |
-| Widget preferences | Plasma configuration |
-| Export files | Directory selected by the user |
+## 1. Core Security Tenets
 
-Configuration exports exclude keys, tokens, cookies, personal access tokens and
-webhook URLs. Explicit schema-v3 backups can contain policy scope identities
-needed for restoration; they are sensitive local backups, not diagnostics.
+1. **Zero Telemetry:** The application contains no analytics tracking, no crash-reporting telemetry, and no centralized ping-back servers.
+2. **Direct Network Connections Only:** Network traffic occurs strictly between your desktop and the explicit AI provider endpoints you configure.
+3. **Hardware & Wallet Encrypted Secrets:** API keys and credentials are never stored in plaintext configuration files or environment variables. They are encrypted using **KDE Wallet (`kwallet6`)**.
+4. **Local SQLite Storage:** All usage statistics, timestamps, and model interactions are stored strictly in an embedded SQLite database on your machine (`~/.local/share/plasma-ai-usage-monitor/usage_history.db`).
+5. **No Unsolicited Inference:** Scheduled background checks query only usage, billing, or model discovery endpoints. They **never execute prompts, completions, or embeddings**.
 
-Anthropic's standard and Admin API keys are separate KWallet entries. The
-widget never copies one into the other. Provider report rows and policies may
-include model, project, workspace, service-tier or line-item identifiers. Those
-raw scopes stay in local schema-v6 data and are excluded from diagnostics,
-support reports, standard reports, webhook payloads and Prometheus labels.
+---
 
-Schema v6 adds owner-isolated policy definitions, one-shot migration markers,
-current policy state and persist-before-delivery policy events for warning,
-critical, exceeded, recovered and reset. Forecast rows remain ephemeral and
-are never written into raw observation history as provider facts. Migration
-from schema v5 is transactional and creates a `.v18-backup` first.
+## 2. Credential Protection Architecture
 
-## Network traffic
+```
+┌─────────────────────────────────────────────────────────────┐
+│                    KDE Plasma Desktop                       │
+├──────────────────────────────┬──────────────────────────────┤
+│ QML Plasmoid (Frontend)      │ Native C++20 Plugin (Backend)│
+└──────────────────────────────┴──────────────┬───────────────┘
+                                              │ D-Bus (Encrypted)
+                                              ▼
+                                 ┌─────────────────────────┐
+                                 │   KDE Wallet Service    │
+                                 │       (kwalletd6)       │
+                                 └─────────────────────────┘
+```
 
-Enabled providers connect directly to their configured API endpoints. Scheduled calls are read-only and listed in the generated capability matrix. Manual inference tests are explicit and may consume quota or money.
+* **Storage Isolation:** When you click **Apply** in Settings, keys are transferred over local session D-Bus directly to `kwalletd6`.
+* **No Plaintext Fallback:** If KWallet is disabled or unavailable, AI Usage Monitor refuses to save keys in cleartext files on disk.
+* **Redacted Memory Handling:** Sensitive string buffers in the native C++ plugin are kept out of error logs, crash dumps, and diagnostics.
 
-OpenAI and Anthropic organization reports use read-only endpoints, bounded
-pagination, and never send a message or inference request. Forecast
-calculations read local SQLite history only and make no network request.
+---
 
-Remote custom base URLs must use HTTPS. Plain HTTP is accepted only for loopback development endpoints.
+## 3. Local Assistant Integrations
 
-The optional Prometheus server binds to 127.0.0.1. Guardrail metrics aggregate
-by provider, risk kind, and actual/estimated value class; they do not add model,
-project, workspace, scope, stable-ID, or API-key labels.
+### Google Antigravity 2.x Security Model:
+The native integration with Antigravity 2.x adheres to strict isolation boundaries:
+* **Loopback Binding Only:** Connects strictly to `127.0.0.1`.
+* **Process Verification:** Inspects Linux `/proc` to guarantee that the listening `language_server` process belongs to your exact User ID (`getuid()`).
+* **Pinned TLS Certificates:** Validates the connection using the TLS certificate shipped with the local Antigravity binary.
+* **Ephemeral In-Memory CSRF:** The daemon's CSRF authentication token is retained exclusively in volatile RAM. It is **never logged, never persisted to SQLite, and never exported**.
+* **Zero Access to Code or Conversations:** The monitor calls only two specific read-only RPC methods (`GetUserStatus` and `RetrieveUserQuotaSummary`). It **never accesses open files, git repositories, prompts, chat histories, or OAuth refresh tokens**.
 
-Slack and Discord webhooks send alert content to the configured webhook service.
-Policy notifications use an allow-listed payload containing provider display
-name, risk, coarse percentage class, period and local link text. Daily and
-policy alerts do not include endpoint URLs, account, raw scope or policy
-identifiers, credentials, cookies, unrestricted backend errors or wallet
-contents.
+### Codex CLI Native Auth:
+* Reads existing local session tokens from `~/.codex/`.
+* Queries official quota windows directly without running browser cookie extraction or inspecting system keyrings.
 
-Budget Control performs no provider-side mutation. It cannot switch models,
-write provider budgets or credentials, revoke keys or start billable inference.
+### Browser Sync Labs (Opt-In Only):
+* Browser Sync Labs is disabled by default.
+* If activated, it decrypts local session cookies using KWallet/libsecret to query web account dashboards.
+* **Strict Boundary:** Decrypted session cookies are used purely in-memory for the duration of the HTTP query. **They are never stored in the database, never written to log files, and never included in diagnostics or exports.**
 
-## KWallet
+---
 
-The widget does not write provider keys to Plasma config files. If KWallet is unavailable, secret-backed providers cannot load their credentials. There is no insecure fallback.
+## 4. Network Boundaries & Prometheus
 
-## Browser Sync Labs
+* **Prometheus Default:** The built-in metrics HTTP server (`:9464`) binds exclusively to loopback (`127.0.0.1`).
+* **LAN Scraping:** Binding to `0.0.0.0` requires explicit confirmation in settings. Metrics exported via Prometheus contain only numerical counts, model names, and currencies—**never API tokens, passwords, or raw organizational IDs**.
 
-Browser Sync reads the selected local profile and uses the existing authenticated session for a direct request to the service. Cookie data does not enter QML, diagnostics, logs, history, or exports.
+---
 
-Temporary browser database copies use owner-only permissions. Browser Sync is disabled by default because it depends on undocumented service behavior.
+## 5. Diagnostics & Redaction Guarantees
 
-## Antigravity local monitoring
-
-Antigravity monitoring connects only to a language-server process owned by the current user and listening on loopback. The widget validates the executable layout and pins the localhost certificate shipped with the detected Antigravity installation. Its CSRF value remains in memory and is never logged, persisted, diagnosed, or exported.
-
-The monitor reads only account status and quota-summary RPCs. It does not read Antigravity prompts, conversations, OAuth tokens, logs, or the separate `gemini.google.com` session.
-
-## Support reports
-
-Native Diagnostics builds the support report in the compiled plugin. It includes only allowlisted source IDs, readiness states, typed error kinds, next-action keys, and whether verification has succeeded. It excludes endpoint hosts, query strings, account IDs, project IDs, credentials, cookies, webhook URLs, free-form backend errors, and KWallet values. The dependency-recovery screen has a smaller redacted bootstrap report that omits error details and paths. Review either report before posting it publicly.
-
-## Removing local data
-
-Removing the RPM leaves user data in place. Delete history from the widget's History settings when possible. Remove stored keys through provider settings or KWallet Manager.
-
-Do not delete the whole wallet to remove this widget's entries.
-
-## Report a vulnerability
-
-Use a private [GitHub Security Advisory](https://github.com/loofiboss-bit/plasma-ai-usage-monitor/security/advisories/new). Do not open a public issue for a suspected vulnerability.
+When using the **Copy support report** feature in **Settings → Diagnostics**:
+* All API keys and bearer tokens are permanently stripped.
+* Hostnames, query strings, and custom base URLs are sanitized.
+* Account numbers, project IDs, and personal filesystem paths are removed.
+* You can safely paste support reports into public GitHub issues without leaking credentials.

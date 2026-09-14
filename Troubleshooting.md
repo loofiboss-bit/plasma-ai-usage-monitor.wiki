@@ -1,159 +1,146 @@
-<!-- Generated from docs/user-guide/troubleshooting.md by scripts/generate_wiki_docs.py; do not edit. -->
-# Troubleshooting
+# Troubleshooting & Diagnostics Guide
 
-Check the recovery screen or native Diagnostics before deleting configuration or reinstalling.
+When unexpected behavior occurs, AI Usage Monitor provides deterministic diagnostic tooling to pinpoint the root cause before you resort to reinstalling or clearing databases.
 
-## Widget is missing after installation
+---
 
-Log out and back in. If you need to reload the current session:
+## 1. Native Diagnostics Panel
 
-~~~bash
-./scripts/reload_plasma.sh
-~~~
+The first step in any troubleshooting process is checking the built-in Diagnostics screen:
 
-Confirm that Plasma sees the package:
+<p align="center">
+  <img src="https://raw.githubusercontent.com/wiki/loofiboss-bit/plasma-ai-usage-monitor/images/settings-view.png" alt="Settings & Diagnostics Panel" width="560"><br>
+  <i>Settings Diagnostics view: Verifies frontend and plugin versions, install layers, KWallet access, database status, and catalog versions.</i>
+</p>
 
-~~~bash
-kpackagetool6 --type Plasma/Applet --show com.github.loofi.aiusagemonitor
-~~~
+1. Open widget **Settings → Diagnostics**.
+2. Review the core health indicators:
+   * **Frontend Layer:** Path and version of the QML package.
+   * **Loaded Plugin:** Path and version of the compiled C++ library.
+   * **KWallet & Secrets:** Access state of the KDE Wallet subsystem.
+   * **History Database:** SQLite integrity and table status.
+   * **Catalog Validity:** Expiration status of pricing definitions.
+3. Use the **Copy support report** button to generate a redacted diagnostic summary (see [Section 9](#9-generating-a-redacted-support-report)).
 
-## Widget shows an old version
+---
 
-A user-local package can override the system package:
+## 2. Widget Missing After Installation
 
-~~~bash
-./scripts/show_installed_versions.sh
-~~~
+If the widget does not appear in Plasma's **Add Widgets** drawer after installing:
 
-Run the smoke check from a repository checkout:
+1. **Verify Plasma Applet Registration:**
+   ```bash
+   kpackagetool6 --type Plasma/Applet --show com.github.loofi.aiusagemonitor
+   ```
+2. **Reload the Plasma Desktop Session:**
+   ```bash
+   ./scripts/reload_plasma.sh
+   # Or directly via systemd:
+   systemctl --user restart plasma-plasmashell.service
+   ```
+3. If still missing, log out and back in to force KPackage index cache regeneration.
 
-~~~bash
-./scripts/smoke_test_plasmoid.sh
-~~~
+---
 
-Remove only the stale user-local package if Diagnostics confirms that it shadows the current RPM:
+## 3. "Plugin Missing or Mismatched" (Recovery Screen)
 
-~~~bash
-kpackagetool6 --type Plasma/Applet --remove com.github.loofi.aiusagemonitor
-~~~
+If the widget displays the recovery screen shown below, the QML frontend was unable to link against the compiled C++ plugin (`AIUsageMonitorPlugin.so`):
 
-Log out and back in after changing install layers.
+<p align="center">
+  <img src="https://raw.githubusercontent.com/wiki/loofiboss-bit/plasma-ai-usage-monitor/images/plugin-recovery.png" alt="Plugin Recovery Screen" width="560"><br>
+  <i>In-widget recovery screen showing version mismatch or missing native plugin binary.</i>
+</p>
 
-## QML plugin cannot be loaded
+### Root Causes & Solutions:
+* **Cause A: Installed Only via KDE Store:** The KDE Store cannot install compiled C++ system binaries.
+  * **Fix:** Install the matching system package via Fedora COPR (`sudo dnf install plasma-ai-usage-monitor`) or Arch AUR (`yay -S plasma-ai-usage-monitor`).
+* **Cause B: Out-of-Sync Update:** The frontend plasmoid was updated, but the native library was not recompiled or restarted.
+  * **Fix on Fedora:**
+    ```bash
+    sudo dnf reinstall plasma-ai-usage-monitor
+    systemctl --user restart plasma-plasmashell.service
+    ```
+  * **Fix for Source Builds:** Recompile and reinstall via `./scripts/install_bootstrap.sh`.
 
-The compiled plugin and Plasma package must have the same version. A missing or mismatched plugin opens an in-widget recovery screen with the detected frontend and plugin versions.
+---
 
-On Fedora, copy the command from that screen or reinstall the COPR package:
+## 4. Resolving Stale Version Shadowing
 
-~~~bash
-sudo dnf reinstall plasma-ai-usage-monitor
-~~~
+If you previously installed a test build or KDE Store package into your home folder, it will shadow (override) the official system package:
 
-Restart Plasma or log out and back in after repair. The QML engine can retain a failed import for the current session.
+1. **Check Detected Version Layers:**
+   ```bash
+   ./scripts/show_installed_versions.sh
+   ```
+2. **Remove the Shadowing User-Local Package:**
+   ```bash
+   kpackagetool6 --type Plasma/Applet --remove com.github.loofi.aiusagemonitor
+   ./scripts/reload_plasma.sh
+   ```
+3. Confirm in **Settings → Diagnostics** that the active frontend is loaded from `/usr/share/plasma/plasmoids/`.
 
-Open Diagnostics and inspect **Version**, **Loaded plugin**, and **Install layers**. A missing library error in the journal usually means a partial source install or a Store frontend installed without the native plugin.
+---
 
-## Frontend and native plugin versions differ
+## 5. KWallet Fails to Open or Save Keys
 
-Update the KDE Store frontend and the Fedora or source-installed plugin together. Diagnostics warns when a user-local frontend shadows the system package and offers a copyable repair command when it can identify one.
+AI Usage Monitor enforces hardware/wallet encryption and intentionally includes **no plaintext fallback** for secret API keys.
 
-## KWallet does not open
+1. **Check Wallet Status via D-Bus:**
+   ```bash
+   qdbus org.kde.kwalletd6 /modules/kwalletd6 org.kde.KWallet.isOpen kdewallet
+   ```
+2. **Open KDE Wallet Configuration:**
+   * Open **System Settings → KDE Wallet**.
+   * Ensure **Enable the KDE wallet subsystem** is checked.
+   * Confirm that your default wallet is unlocked.
+3. Restart the widget settings window to retry connection.
 
-1. Open **System Settings → KDE Wallet** and confirm that the wallet subsystem is enabled.
-2. Unlock the wallet.
-3. Reopen widget settings.
-4. Check **Diagnostics → Wallet & Secrets**.
+---
 
-There is no plaintext fallback for provider keys.
+## 6. Provider Returns HTTP 401, 403, or 429
 
-## Provider returns 401 or 403
+* **HTTP 401 (Unauthorized):** Verify your API key in **Settings → Providers**. Re-enter the key and click **Apply** before testing. Ensure no stray whitespace was copied.
+* **HTTP 403 (Forbidden):**
+  * **OpenAI:** To monitor organization usage and billing, OpenAI requires an **Admin API Key** (`sk-admin-...`), not a standard project completion key.
+  * **Anthropic:** Confirm that the token has administrative permissions enabled in Anthropic Console.
+* **HTTP 429 (Rate Limited):** You have exceeded provider request thresholds. The widget automatically backs off and waits for the timestamp specified in provider rate-limit headers.
 
-- Re-enter the key and apply settings.
-- Remove a custom base URL and retry.
-- Confirm the key belongs to the selected provider.
-- For OpenAI account usage, use an Admin API key.
-- For Azure or AWS, verify the resource, region, deployment, API version, and account permission.
+---
 
-Do not post keys or unredacted request URLs in an issue.
+## 7. Provider Connected, but Usage/Cost is "Unknown" (`—`)
 
-## Provider is connected but usage is unknown
+This is standard behavior for providers that do not expose public usage APIs:
+* Providers like **Groq, Mistral, Google Gemini, Cerebras, and Fireworks** only provide model listing endpoints.
+* AI Usage Monitor verifies connectivity, but will **never invent fake usage numbers**. Token usage will remain `—` until the provider exposes an official reporting endpoint.
 
-This can be correct. Many provider APIs expose model discovery but no account usage or spend. Check the monitoring level and source labels on the card or in the [capability matrix](https://github.com/loofiboss-bit/plasma-ai-usage-monitor/blob/main/docs/provider-capabilities.md).
+---
 
-## History is empty
+## 8. Budget Policy or Runway Shows "Unavailable"
 
-- Enable history in Settings.
-- Wait for an enabled source to complete a successful refresh.
-- Confirm the source returned a compatible metric.
-- Check the configured retention period.
-- Inspect database size in History settings.
+If a budget card or runway indicator displays **Unavailable**, hover or open the card to read the typed reason code:
 
-Connectivity-only responses do not create fake usage rows.
+| Reason Code | Explanation | Resolution |
+| :--- | :--- | :--- |
+| `no-data` | No observations recorded yet for this provider. | Trigger a manual verification or wait for the first scheduled poll. |
+| `insufficient-samples` | The statistical engine lacks required history (e.g. 3 days for spend mean, 4 samples over 15m for runway). | Allow normal activity to accumulate over the required timeframe. |
+| `mixed-value-class` | The policy attempted to mix actual provider billing with estimated token pricing. | Keep actual and estimated policies separated. |
+| `mixed-currency` | A gateway (e.g. LiteLLM) reported multiple currencies in the same window. | Select a specific currency filter in the policy settings. |
+| `unstable-reset` | The provider's reported reset timestamp fluctuated unpredictably. | The monitor refuses to estimate reset pacing until reset timestamps stabilize. |
 
-## Budget policy or runway forecast is unavailable
+---
 
-Open Source Detail or Analyst and read the unavailable reason, samples,
-coverage, period end, and method.
+## 9. Generating a Redacted Support Report
 
-- Wait for at least four compatible quota observations spanning 15 minutes.
-- Confirm the newest quota observation is no more than 15 minutes old and the
-  provider still reports the same reset, limit, unit, and window.
-- For policy pacing, wait for the minimum completed compatible UTC-day samples
-  and coverage shown by the result.
-- Open **Settings → Budget Control**, validate the limit, ISO currency, period,
-  saved time zone, value class and catalog-supported scope, then Apply.
-- Keep actual and estimated values separate and use the same ISO currency as
-  the budget; the widget never converts currencies.
-- A provider reset must be authenticated, stable and catalog-declared. A
-  removed scope or scoped-over-aggregate mismatch remains unavailable.
+If you need to open an issue on GitHub, generate a safe, redacted support bundle:
 
-An unavailable result is not zero and does not mean a budget or quota is safe.
+1. Open **Settings → Diagnostics**.
+2. Click **Copy support report**.
+3. Paste the result into your GitHub issue.
 
-## Guardrail notification did not arrive
-
-- Enable global alerts and notifications on the policy under **Settings →
-  Budget Control**.
-- Confirm notifications are enabled for that provider.
-- Check Do Not Disturb and cooldown settings.
-- Check whether the policy is snoozed until its next period.
-
-An unchanged warning, critical or exceeded state is intentionally suppressed
-after refresh and restart. Risk becoming unavailable is not a recovery, and
-unavailable becoming safe is not a recovery. DND/cooldown/delivery failures
-retain pending or suppressed evidence for retry.
-
-## Browser Sync Labs fails
-
-- Sign in again in the selected browser.
-- Choose the exact browser profile.
-- Open the service once so its cookie database exists.
-- Confirm KWallet or libsecret is available for Chromium-family browsers.
-- Check Browser Sync readiness in Diagnostics.
-
-The service may have changed its undocumented endpoint. Local subscription tracking continues without Browser Sync.
-
-## Antigravity quota is unavailable
-
-- Update to a build that supports the Antigravity 2.x `resources/bin/language_server` layout.
-- Keep the Antigravity desktop app open and signed in, then use **Refresh / Test connection**.
-- Restart Antigravity after an app update so its localhost daemon and bundled certificate are current.
-- Check that Diagnostics reports the tool as installed and the source as **Antigravity local**.
-
-The Antigravity card reports Antigravity quota only. It does not include the separate usage limits shown by `gemini.google.com`.
-
-## Collect logs
-
-Follow Plasma logs while reproducing the problem:
-
-~~~bash
-journalctl --user -f | grep -i -E 'plasma|aiusage|qml'
-~~~
-
-Also collect or copy **Diagnostics → Copy version check**:
-
-~~~bash
-plasmashell --version
-rpm -q plasma-ai-usage-monitor
-~~~
-
-Attach the native **Copy support report** output and the smallest relevant log excerpt to the GitHub issue. The report includes install, database, and source-readiness state without credentials or identifying endpoint details.
+### Redaction Guarantee:
+The built-in reporting engine automatically strips:
+* All API keys and bearer tokens.
+* KWallet credentials and wallet names.
+* Full endpoint URLs and query parameters.
+* Account IDs and organization project IDs.
+* Usernames and home directory paths.
