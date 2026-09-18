@@ -1,90 +1,91 @@
-# Subscription Tools & Local Coding Assistants
+<!-- Generated from docs/user-guide/subscriptions.md by scripts/generate_wiki_docs.py; do not edit. -->
+# Subscription tools and Browser Sync Labs
 
-AI Usage Monitor provides first-class, **zero-API-key monitoring** for local AI development tools. You can run the widget exclusively on local coding tools to track daily request volume, live quota windows, and reset schedules without subscribing to paid cloud API keys.
+Subscription cards combine local activity with plan limits. Treat those figures as local estimates unless the card identifies a supported authenticated source.
 
-<p align="center">
-  <img src="https://raw.githubusercontent.com/wiki/loofiboss-bit/plasma-ai-usage-monitor/images/tool-only-overview.png" alt="Tool-Only Overview Setup" width="560"><br>
-  <i>Tool-only setup: Tracks local coding assistants and live quotas with zero cloud API keys configured.</i>
-</p>
+## Supported tools
 
----
+- Claude Code
+- Google Antigravity
+- Codex CLI
+- GitHub Copilot
+- Cursor
+- Windsurf
+- JetBrains AI
 
-## 1. Supported Coding Assistants
+Open **Settings → Subscriptions** and enable the tools you use. The detection status checks installed binaries and known local state directories.
 
-Open **Settings → Subscriptions** to enable and configure local tools:
+A tool-only setup is supported. Synchronized quota windows can drive the
+Overview lowest-quota and next-reset facts; local activity and configured plan
+limits remain estimates and are labeled separately.
 
-| Tool | Detection Mechanism | Live Quota Available? | Reset Tracking |
-| :--- | :--- | :---: | :--- |
-| **Google Antigravity 2.x** | Authenticated loopback TLS daemon | ✅ Yes (5h & weekly buckets) | Dynamic rolling countdowns |
-| **Codex CLI** | Native CLI credential discovery (v20.1.0) | ✅ Yes (5h & weekly windows) | Synchronized reset countdowns |
-| **Claude Code** | Local activity logs + Browser Sync Labs | ⚠️ Local activity / Opt-in sync | Weekly / session boundaries |
-| **GitHub Copilot** | Local activity + Optional GitHub PAT | ⚠️ Local counts / Org seat status | Monthly billing cycle |
-| **Cursor** | Local editor workspace state | ⚠️ Local request counters | Configured monthly renewal |
-| **Windsurf** | Local editor session state | ⚠️ Local request counters | Configured monthly renewal |
-| **JetBrains AI** | IDE local configuration & cache | ⚠️ Activity estimates & price ranges | Annual/monthly subscription |
+## Google Antigravity
 
----
+Antigravity monitoring is opt-in and supports the current Antigravity 2.x Linux desktop app. Antigravity must be installed, running, and signed in. The widget detects the plan automatically, shows the shared five-hour and weekly quota buckets returned by Antigravity 2.x, and keeps the per-model rows returned for the account. Models without quota progress remain visible as available, and temporarily disabled models keep their reported reason.
 
-## 2. Deep Dive: Google Antigravity 2.x Architecture
+The monitor calls only the local, read-only `GetUserStatus` and `RetrieveUserQuotaSummary` RPCs over pinned TLS. It accepts the Antigravity 2.x `resources/bin/language_server` layout and the older extension layout, but only when the process belongs to the current user, listens on loopback, and presents the certificate shipped with that executable. It does not start Antigravity, sign in, read OAuth tokens, prompts, conversations, logs, or other cache data. The daemon CSRF value is kept in memory and sent only to the validated loopback process. It is never logged, persisted, diagnosed, or exported.
 
-AI Usage Monitor includes native integration with the **Google Antigravity 2.x** desktop IDE on Linux.
+Model access and quotas are dynamic, so the catalog does not contain a fixed model matrix or numeric limits. If a temporary error occurs after a successful refresh, the last snapshot remains visible as **Stale**. Use **Refresh / Test connection** after restarting or updating Antigravity.
 
-<p align="center">
-  <img src="https://raw.githubusercontent.com/wiki/loofiboss-bit/plasma-ai-usage-monitor/images/quota-reset-state.png" alt="Quota Reset State" width="480"><br>
-  <i>Live quota display: Reflects Antigravity's active 5-hour rolling bucket and weekly allocation.</i>
-</p>
+`gemini.google.com` usage is not included in the Antigravity card. The Gemini web app uses a separate product quota and does not expose a stable, documented read-only quota interface that the widget can query safely.
 
-### How the Antigravity Monitor Works:
-1. **Local Process Discovery:** The widget scans running processes for Antigravity's local language server executable (`resources/bin/language_server`).
-2. **Process UID Verification:** The daemon is only accepted if its process UID matches the current desktop user's UID.
-3. **Pinned TLS Over Loopback:** Communication occurs strictly over `127.0.0.1` using pinned TLS certificates shipped with the binary.
-4. **Memory-Only CSRF Authentication:** The daemon's CSRF token is kept strictly in ephemeral RAM and transmitted only to the validated loopback daemon. **It is never written to disk, never logged, never included in history, and never exported.**
-5. **Read-Only RPCs:** The widget calls two read-only RPC methods:
-   * `GetUserStatus`: Resolves the active signed-in plan.
-   * `RetrieveUserQuotaSummary`: Fetches live 5-hour and weekly quota buckets, as well as per-model operational status.
-6. **Strict Privacy Boundary:** The monitor **never** accesses prompts, project source code, file trees, conversations, or authentication OAuth refresh tokens. It does not monitor `gemini.google.com` (which operates under a separate consumer web quota).
+## Local tracking
 
----
+Local monitors watch tool-specific state for activity. They do not read a public vendor quota API. A custom activity target counts local requests. It is not a vendor entitlement, credit balance, or allowance. Without an explicit target, local activity has no quota percentage. Public presets describe prices and qualitative allowances separately.
 
-## 3. Deep Dive: Codex CLI (v20.1.0 Native Auth)
+Choose the correct plan for locally tracked tools. Antigravity is the exception: its plan is detected automatically and has no custom-limit control.
 
-Starting with version 20.1.0, AI Usage Monitor features **native credential and quota discovery for Codex CLI**:
+## Codex CLI
 
-* **Direct Local Auth:** Automatically reads the local CLI authentication state (`~/.codex/` / session tokens) to query official 5-hour and weekly quota windows.
-* **No Browser Scraping Needed:** Operates completely independently of Browser Sync Labs or browser cookies.
-* **Automatic Fallback:** If local authentication is missing or expired, the card smoothly falls back to local request tracking against configured plan limits.
+The widget automatically uses the existing local Codex login to refresh live
+five-hour and weekly quota windows at startup, on its refresh schedule, and
+after Codex monitoring is enabled. This local-auth refresh does not inspect
+browser profiles, even when Browser Sync is unavailable or its circuit breaker
+has stopped browser requests. If local auth is unavailable, the card falls back
+to local plan tracking.
 
----
+When you explicitly enable and run Browser Sync Labs, Codex still tries local
+auth first and may use the selected browser session as a compatibility fallback.
 
-## 4. Claude Code & GitHub Copilot
+## Claude Code
 
-### Claude Code:
-* Monitors local session transcript directories to count prompts and tool calls.
-* Tracks usage against Claude Code's standard 5-hour session allowances and weekly limits.
-* Optional Browser Sync Labs can synchronize account-level usage if signed into Anthropic Console.
+The standard card tracks local activity against the selected session and weekly plan limits. Browser Sync Labs can add session usage from a supported signed-in browser profile.
 
-### GitHub Copilot:
-* Tracks local completion requests and chat interactions.
-* **Organization Seat Metrics:** You can optionally provide a GitHub Personal Access Token (PAT) with `read:org` scope to retrieve organization-wide Copilot seat assignments, active users, and billing plans via GitHub's official REST API.
+## GitHub Copilot
 
----
+The card tracks local activity and the selected billing mode. An optional GitHub token and organization name can expose organization-level seat metrics when the token has the required permission.
 
-## 5. Browser Sync Labs (Opt-In Experimental)
+## Browser Sync Labs
 
-**Browser Sync Labs** is an optional advanced feature that extracts authenticated session cookies from local browser profiles (Chrome, Chromium, Brave, Edge, Firefox) to query web-only account portals.
+Browser Sync Labs is off by default. Only enabling it permits the widget to read
+a selected local browser profile and call the relevant service directly with
+the existing session. Automatic Codex local-auth refresh does not require this
+setting and does not read browser storage.
 
-### Security Guarantees & Operational Boundaries:
-* **Disabled by Default:** Requires explicit user activation in settings.
-* **Encrypted Cookie Decryption:** Uses KWallet or `libsecret` to decrypt Chromium cookie databases locally.
-* **Zero Persistence:** Browser cookies are **never** stored in the SQLite database, never exported in JSON/CSV dumps, and never included in diagnostics.
-* **Circuit Breaker:** If an endpoint returns an authentication error (HTTP 401/403), the sync engine immediately trips a circuit breaker and pauses requests to prevent triggering vendor session revocation or account lockouts.
+Before enabling it:
 
----
+- sign in to the service in the selected browser
+- close and reopen the browser once if its cookie database has not been created
+- confirm KWallet or libsecret is available for Chromium-family cookie decryption
+- select a specific profile when auto-detection chooses the wrong one
 
-## 6. Public Evidence & Catalog Expiry Rule
+The feature depends on undocumented endpoints and can stop working after a service change. A failed sync does not invalidate local tracking.
 
-Pricing catalogs and plan allowances in AI Usage Monitor are bound by strict audit criteria:
+The widget does not export browser cookies or save them in its history database. Read [Privacy and security](Privacy-and-Security) for the exact boundary.
 
-* **30-Day Expiry Window:** Every public price reference is stamped with an audit date and expires after 30 days.
-* **Graceful Unavailability:** When a pricing row expires without a renewed audit, the estimate becomes **Unavailable** rather than displaying stale or obsolete numbers.
-* **Commercial vs. Personal Ranges:** Tools like JetBrains AI with tiered personal/commercial pricing display explicit ranges (e.g., `$10.00 – $20.00/mo`) when account type is undetermined, avoiding artificial minimum-cost guesses.
+## Public evidence and prices
+
+Each price and allowance carries its own source references, review date,
+effective date, and expiry date. Public evidence is valid through the expiry date
+(inclusive), at most 30 days after the oldest supporting source review. A recent
+catalog header cannot renew individual rows. Missing, malformed, future, expired,
+or manually disputed evidence is unavailable; Settings → Diagnostics lists the
+affected entries and official references. Catalog expiry does not invalidate a
+separately authenticated live account response.
+
+JetBrains personal and commercial prices remain ranges when the account type is
+unknown. A range is not reduced to its minimum fee, and unknown organization totals
+are unavailable. A per-seat price alone does not establish a team bill. Windsurf
+and Devin account transitions remain under review until a supported account
+contract is verified. Historical Copilot premium requests are archived and never
+serve as the denominator for current AI credits.

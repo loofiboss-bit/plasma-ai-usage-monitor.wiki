@@ -1,96 +1,98 @@
-# API Providers: Setup & Capability Matrix
+<!-- Generated from docs/user-guide/providers.md by scripts/generate_wiki_docs.py; do not edit. -->
+# Configure providers
 
-AI Usage Monitor connects directly to upstream AI provider endpoints to monitor account usage, billing metrics, credit balances, and service health. 
+Open **Settings → Providers**, search or filter the source list, and select one source to configure. Usage and spend sources appear before connection checks. The detail pane shows one source at a time.
 
-All scheduled polling requests are **strictly read-only**. The monitor queries administrative reporting or discovery endpoints and **never issues billable inference requests** (such as completion or chat generation calls).
+Use the monitoring-level filter to find usage and spend, detected local tools, gateways, balances, or connectivity-only sources. Enable a source, enter its required fields, apply the changes, then choose **Verify**. Verification is disabled while Settings has pending changes.
 
----
+## Common fields
 
-## 1. Provider Capability Matrix (Catalog v7)
+- **API key:** stored in KWallet, not in Plasma configuration files
+- **Model:** used for model-specific estimates or manual tests
+- **Custom base URL:** intended for a trusted proxy or gateway
+- **Refresh interval:** configured under General; catalog minimums still apply
 
-The table below documents the authoritative monitoring capability for each provider supported by the v20.1.0 engine:
+The default detail pane shows the monitoring level, required permission, scheduled read-only endpoint, and credential fields. Turn on **Advanced** only for model overrides, custom base URLs, or provider-specific fields.
 
-| Provider | Monitoring Level | Scheduled Endpoints | Scope | Token Usage Available? | Spend / Billing Available? |
-| :--- | :--- | :--- | :--- | :---: | :---: |
-| **OpenAI** | Actual account usage & spend | `GET /organization/usage/completions`<br>`GET /organization/costs` | Organization / Project / Model | ✅ Yes | ✅ Yes (Admin Key) |
-| **Anthropic** | Actual account usage & spend | `GET /organizations/usage_report/messages`<br>`GET /organizations/cost_report` | Organization / Workspace | ✅ Yes | ✅ Yes (Admin Key) |
-| **OpenRouter** | Actual key usage & balance | `GET /key` | Key / Account | ✅ Yes | ✅ Yes (Credits) |
-| **LiteLLM Proxy** | Gateway aggregate spend | `GET /spend/logs` | Proxy Gateway | ✅ Yes | ✅ Yes |
-| **DeepSeek** | Balance & connectivity | `GET /models`<br>`GET /user/balance` | Account | ❌ No | ✅ Balance Only |
-| **Google Gemini** | Connectivity & model discovery | `GET /models` | API Key | ❌ No | ❌ No |
-| **Google Veo** | Connectivity & model discovery | `GET /models/{model}` | API Key | ❌ No | ❌ No |
-| **Mistral AI** | Connectivity & model discovery | `GET /models` | API Key | ❌ No | ❌ No |
-| **Groq** | Connectivity & model discovery | `GET /models` | API Key | ❌ No | ❌ No |
-| **xAI / Grok** | Connectivity & model discovery | `GET /models` | API Key | ❌ No | ❌ No |
-| **Ollama Cloud** | Connectivity & model discovery | `GET /models` | Account | ❌ No | ❌ No |
-| **Together AI** | Connectivity & model discovery | `GET /models` | API Key | ❌ No | ❌ No |
-| **Cohere** | Connectivity & model discovery | `GET /models` | API Key | ❌ No | ❌ No |
-| **Azure OpenAI** | Connectivity & model discovery | `GET /openai/models?api-version=...` | Deployment | ❌ No | ❌ No |
-| **AWS Bedrock** | Connectivity & model discovery | `GET /foundation-models` | AWS Region | ❌ No | ❌ No |
-| **Cerebras** | Connectivity & model discovery | `GET /models` | API Key | ❌ No | ❌ No |
-| **Fireworks AI** | Connectivity & model discovery | `GET /models` | API Key | ❌ No | ❌ No |
-| **Perplexity** | Connectivity & model discovery | `GET /v1/models` | API Key | ❌ No | ❌ No |
+Use HTTPS for remote endpoints. Plain HTTP is accepted only for loopback development addresses such as 127.0.0.1, localhost, and ::1.
 
----
+## Providers with account data
 
-## 2. Configuring Providers in Settings
+### OpenAI
 
-<p align="center">
-  <img src="https://raw.githubusercontent.com/wiki/loofiboss-bit/plasma-ai-usage-monitor/images/provider-settings.png" alt="Provider Configuration Screen" width="560"><br>
-  <i>Provider configuration pane: Search providers, inspect active monitoring levels, enter credentials, and configure polling.</i>
-</p>
+OpenAI usage and cost endpoints require an Admin API key. A normal project key
+can return a permission error even when it works for inference. The optional
+project ID narrows usage to one project.
 
-### Key Configuration Concepts:
-1. **Search & Detail Pane:** Open **Settings → Providers**. Selecting any provider in the left list displays its dedicated configuration pane on the right.
-2. **Staged Changes:** All credential and endpoint edits remain staged until you click **Apply**. Clicking **Cancel** discards unapplied changes without touching KWallet.
-3. **Safe Verification:** Clicking **Verify / Test connection** triggers an immediate read-only HTTP request using the staged settings. Green verification confirms credential validity, returned HTTP status code, and latency.
+Usage and daily/monthly cost reports follow every cursor with a fixed six-page,
+18-attempt ceiling. The widget publishes a new total only after every page
+completes; a partial failure retains the prior complete value as stale or makes
+the value explicitly unavailable. Daily usage pages request at most 31 buckets
+and cost pages at most 180 buckets.
 
-<p align="center">
-  <img src="https://raw.githubusercontent.com/wiki/loofiboss-bit/plasma-ai-usage-monitor/images/provider-intelligence.png" alt="Provider Intelligence Detail" width="560"><br>
-  <i>Provider intelligence view: Shows live endpoint connectivity, response latency, and available model catalog.</i>
-</p>
+Usage grouping can expose model and project detail. Cost grouping exposes
+project and line item only; the widget never infers model-level OpenAI cost.
 
----
+### Anthropic
 
-## 3. Dedicated Provider Setup Guides
+Anthropic uses two independent credentials. A standard API key verifies model
+access. An optional Admin API key reads organization message-usage and cost
+reports. Configure either credential or both; adding the Admin key never
+replaces the standard key.
 
-### OpenAI: Standard Key vs. Admin API Key
-* **Standard Key (`sk-...`):** OpenAI's standard project keys can only list models. The card will report *Connectivity only*.
-* **Admin API Key (`sk-admin-...`):** To view organizational token usage and actual dollar costs:
-  1. Go to **OpenAI Dashboard → Settings → Admin Keys**.
-  2. Generate a key with `Organization: Read` and `Projects: Read` permissions.
-  3. Paste the admin key into AI Usage Monitor.
-  4. The monitor queries `/organization/usage/completions` and `/organization/costs`, populating token breakdown (input, output, audio, reasoning) and project/model line items.
+The scheduled Admin requests are read-only. Startup, manual verification, and
+credential changes may backfill at most 31 UTC daily buckets; normal refreshes
+cover the current and previous UTC day and run no more often than every five
+minutes. Usage and cost can succeed independently. Partial or failed refreshes
+keep the previous value visibly stale instead of replacing it with zero.
+Anthropic cost is parsed as integer micro-USD. Model, workspace, service-tier,
+and reported cost-line-item scopes remain attached to local detail observations
+without being added to the aggregate total a second time.
 
-### Anthropic: Two Simultaneous Monitoring Levels
-* Anthropic supports dual authentication:
-  * **API Key (`sk-ant-...`):** Proves model connectivity via `/v1/models`.
-  * **Admin API Key (`sk-ant-admin-...`):** Queries Anthropic's organization usage and cost reporting endpoints.
-* Both can be configured simultaneously. Cache-creation input tokens and cache-read input tokens are tracked as separate, explicit metrics.
+Only complete scoped refreshes replace the previous scoped set. A failed page
+retains the last complete rows as stale, while a later successful refresh
+removes projects or periods no longer returned.
 
 ### OpenRouter
-* Queries `https://openrouter.ai/api/v1/key`.
-* Reports total token usage, remaining account credit balance, and key-specific spend limits without requiring an administrative master token.
 
-### LiteLLM Proxy Gateway
-* **Target:** Centralized LLM gateway instances.
-* Enter your proxy base URL (e.g., `https://litellm.company.internal` or `http://localhost:4000`) and master/user key.
-* The monitor polls `GET /spend/logs` to retrieve spend and request volume across upstream models.
-* *Note:* If multiple currencies exist in LiteLLM logs, they are maintained as separate rows; currencies are never summed.
+OpenRouter reads key usage and remaining-limit fields from its key endpoint. The values belong to the configured key and may not represent every key in the account.
+
+### LiteLLM Proxy
+
+LiteLLM reads gateway spend logs. Enter the proxy base URL and a key that can access the spend endpoint. Keep each returned currency separate.
 
 ### DeepSeek
-* DeepSeek exposes `GET /user/balance`.
-* Requires a standard DeepSeek API key. Displays available balance, currency (CNY/USD), and grant expiration timestamps.
 
-### Enterprise Gateways (Azure OpenAI & AWS Bedrock)
-* **Azure OpenAI:** Requires your custom resource endpoint (`https://<resource-name>.openai.azure.com`), API version string, and deployment key.
-* **AWS Bedrock:** Requires AWS region identifier, access key ID, and secret access key with `bedrock:ListFoundationModels` policy permission.
+DeepSeek combines model discovery with the account balance endpoint. Balance is not the same as historical spend.
 
----
+## Connectivity-only providers
 
-## 4. Advanced Settings: Custom Base URLs & Proxies
+Gemini, Mistral, Groq, xAI, Ollama Cloud, Together, Cohere, Google Veo, Azure OpenAI, AWS Bedrock, Cerebras, Fireworks, and Perplexity may confirm credentials or model access without returning account usage or billing. Anthropic remains connectivity-only when only its standard key is configured.
 
-Toggle the **Advanced** switch at the top of the provider detail pane to reveal:
-* **Custom Base URL:** Route requests through internal proxies, Cloudflare AI Gateway, or local mocks (e.g., `https://gateway.ai.cloudflare.com/v1/...`).
-* **Refresh Interval:** Adjust polling frequency (default: 15 minutes for usage endpoints, 60 minutes for discovery endpoints).
-* **Request Timeout:** Configurable network timeout (default: 10 seconds).
+Perplexity's current model discovery is public, so the card can prove endpoint availability without a key. It still cannot infer account usage from that response.
+
+Additional field notes:
+
+- **Azure OpenAI:** provide the resource endpoint, deployment, API key, and compatible API version.
+- **AWS Bedrock:** provide access key ID, secret access key, optional session token, region, and model.
+- **Google Veo:** published limits stay separate from live remaining quota.
+
+## Detailed setup notes
+
+- [Gemini](https://github.com/loofiboss-bit/plasma-ai-usage-monitor/blob/main/docs/provider-setup/gemini.md)
+- [LiteLLM Proxy](https://github.com/loofiboss-bit/plasma-ai-usage-monitor/blob/main/docs/provider-setup/litellm.md)
+- [Cerebras](https://github.com/loofiboss-bit/plasma-ai-usage-monitor/blob/main/docs/provider-setup/cerebras.md)
+- [Fireworks AI](https://github.com/loofiboss-bit/plasma-ai-usage-monitor/blob/main/docs/provider-setup/fireworks.md)
+- [Perplexity](https://github.com/loofiboss-bit/plasma-ai-usage-monitor/blob/main/docs/provider-setup/perplexity.md)
+
+The runtime-generated [capability matrix](https://github.com/loofiboss-bit/plasma-ai-usage-monitor/blob/main/docs/provider-capabilities.md) lists every scheduled call and monitoring level.
+
+## Connection errors
+
+- **401:** the key is missing, expired, revoked, or sent to the wrong endpoint.
+- **403:** the key lacks the required role or account permission. OpenAI and Anthropic account reporting require their respective Admin credentials.
+- **404:** the base URL, API version, deployment, or model is wrong.
+- **429:** the provider rate-limited the request. The scheduler honors retry guidance and backs off.
+- **TLS or host error:** remove a custom base URL and retry the default endpoint.
+
+Open **Diagnostics** to confirm the frontend and plugin match, inspect the typed source-readiness error, and select the affected provider before changing unrelated settings.
