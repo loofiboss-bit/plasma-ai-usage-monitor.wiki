@@ -1,7 +1,7 @@
 ---
 
 <p align="center">
-  <b>AI Usage Monitor for KDE Plasma 6</b> · Version 20.1.0 <i>(Reliable Daily Quotas)</i><br>
+  <b>AI Usage Monitor for KDE Plasma 6</b> · Version 21.0.0 <i>(Source Health &amp; Data Quality)</i><br>
   <a href="https://github.com/loofiboss-bit/plasma-ai-usage-monitor">GitHub Repository</a> · 
   <a href="https://github.com/loofiboss-bit/plasma-ai-usage-monitor/releases">Releases</a> · 
   <a href="https://github.com/loofiboss-bit/plasma-ai-usage-monitor/issues">Issue Tracker</a> · 

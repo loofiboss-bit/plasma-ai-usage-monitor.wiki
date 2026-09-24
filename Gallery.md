@@ -1,6 +1,6 @@
 # Visual Gallery: Screen & Feature Walkthrough
 
-This gallery presents the complete visual interface of **AI Usage Monitor (v20.1.0)** across desktop panels, interactive popups, settings, and diagnostic views.
+This gallery preserves screenshots captured for **AI Usage Monitor v20.1.0** across desktop panels, interactive popups, settings, and diagnostic views. The images are historical and do not show every interface change in v21.0.0; use the task-based guide pages for current behavior.
 
 All screenshots were captured under KDE Plasma 6 running the Breeze Dark theme with 100% display scaling.
 
