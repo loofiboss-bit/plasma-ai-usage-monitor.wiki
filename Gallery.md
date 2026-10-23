@@ -84,3 +84,13 @@ All screenshots were captured under KDE Plasma 6 running the Breeze Dark theme w
 | :---: | :---: |
 | <img src="https://raw.githubusercontent.com/wiki/loofiboss-bit/plasma-ai-usage-monitor/images/settings-view.png" width="480" alt="Settings & Diagnostics"> | <img src="https://raw.githubusercontent.com/wiki/loofiboss-bit/plasma-ai-usage-monitor/images/plugin-recovery.png" width="480" alt="Plugin Recovery"> |
 | **Diagnostics & Settings:** Inspect frontend/plugin layer versions, KWallet state, database integrity, and export support logs. | **Plugin Recovery Screen:** Gracefully guides users if the QML frontend is installed without the compiled C++ library. |
+
+---
+
+## 10. Searchable Session History & Coding Projects (V25)
+
+| Coding Sessions History | Coding Session Detail |
+| :---: | :---: |
+| <img src="https://raw.githubusercontent.com/wiki/loofiboss-bit/plasma-ai-usage-monitor/images/coding-sessions-history.png" width="480" alt="Coding Sessions History"> | <img src="https://raw.githubusercontent.com/wiki/loofiboss-bit/plasma-ai-usage-monitor/images/coding-sessions-detail.png" width="480" alt="Coding Session Detail"> |
+| **Session History Search:** Search local projects, reported models, and filter by custom local date ranges across Codex and Claude Code. | **Session Detail Breakdown:** Inspect granular token consumption, model choices, duration, and export exact filtered datasets to JSON/CSV. |
+

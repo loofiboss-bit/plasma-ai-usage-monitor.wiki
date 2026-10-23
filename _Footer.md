@@ -1,7 +1,7 @@
 ---
 
 <p align="center">
-  <b>AI Usage Monitor for KDE Plasma 6</b> · Version 21.0.1 <i>(Codex Sign-in Diagnostics)</i><br>
+  <b>AI Usage Monitor for KDE Plasma 6</b> · Version 25.0.1 <i>(Searchable Session History)</i><br>
   <a href="https://github.com/loofiboss-bit/plasma-ai-usage-monitor">GitHub Repository</a> · 
   <a href="https://github.com/loofiboss-bit/plasma-ai-usage-monitor/releases">Releases</a> · 
   <a href="https://github.com/loofiboss-bit/plasma-ai-usage-monitor/issues">Issue Tracker</a> · 
