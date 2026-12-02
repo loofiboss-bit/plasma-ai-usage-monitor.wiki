@@ -1,6 +1,6 @@
 # Visual Gallery: Screen & Feature Walkthrough
 
-The current [AI Usage Monitor v27.0.0 captures](https://github.com/loofiboss-bit/plasma-ai-usage-monitor/tree/v27.0.0/assets/screenshots) use synthetic data in an isolated Fedora Plasma 6 Wayland session. Older images remain as historical examples. Use the [installation guide](Installation) and [first setup](Getting-Started) for the current steps.
+The current [AI Usage Monitor v27.0.1 captures](https://github.com/loofiboss-bit/plasma-ai-usage-monitor/tree/v27.0.1/assets/screenshots) use synthetic data in an isolated Fedora Plasma 6 Wayland session. Older images remain as historical examples. Use the [installation guide](Installation) and [first setup](Getting-Started) for the current steps.
 
 ---
 
