@@ -1,3 +1,4 @@
+<!-- Generated from docs/user-guide/getting-started.md by scripts/generate_wiki_docs.py; do not edit. -->
 # Getting Started
 
 Use **Guided first success** to configure and verify one provider or detected local tool before expanding to budgets, alerts, or integrations. The final step explicitly tells you whether your source provides actual usage/spend, gateway data, an account balance, a local estimate, or connectivity only.

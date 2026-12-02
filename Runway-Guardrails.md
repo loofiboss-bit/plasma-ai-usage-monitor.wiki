@@ -1,3 +1,4 @@
+<!-- Generated from docs/user-guide/runway-guardrails.md by scripts/generate_wiki_docs.py; do not edit. -->
 # Budget Control & Runway Guardrails
 
 **Budget Control** turns compatible local spend observations into deterministic policy alerts and pacing forecasts. **Quota runway** projects whether live synchronized request/token windows are on track to exhaust before reset.

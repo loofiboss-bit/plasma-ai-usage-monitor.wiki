@@ -1,3 +1,4 @@
+<!-- Generated from docs/user-guide/providers.md by scripts/generate_wiki_docs.py; do not edit. -->
 # API Providers
 
 Open **Settings → Sources** to configure all 18 API services and 7 AI tools in one searchable master-detail list. Filter by **All sources**, **Enabled**, or **Detected tools**; active sources appear first within **AI tools** and **API services**. Click **Clear search and filters** to restore the full list without modifying enabled sources or staged edits.

@@ -1,3 +1,4 @@
+<!-- Generated from docs/user-guide/configuration-and-architecture.md by scripts/generate_wiki_docs.py; do not edit. -->
 # Configuration & Architecture
 
 This reference covers the technical runtime boundaries, data schemas, backup/rollback rules, and developer build workflow for **AI Usage Monitor v27.0.1**.

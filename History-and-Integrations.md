@@ -1,3 +1,4 @@
+<!-- Generated from docs/user-guide/history-and-integrations.md by scripts/generate_wiki_docs.py; do not edit. -->
 # History, Insights & Integrations
 
 Local history, analytical insights, file exports, Prometheus metrics, and alert webhooks are all **optional and local-first**. Enable only the integrations you plan to use.

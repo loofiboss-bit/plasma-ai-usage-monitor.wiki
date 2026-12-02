@@ -1,3 +1,4 @@
+<!-- Generated from docs/user-guide/understanding-data.md by scripts/generate_wiki_docs.py; do not edit. -->
 # Understanding the Data
 
 Different AI providers expose very different APIs. AI Usage Monitor refuses to fabricate missing numbers, convert currencies silently, or label connectivity checks as zero spend. Reading the source and quality labels ensures you interpret cards, charts, insights, and budgets accurately.

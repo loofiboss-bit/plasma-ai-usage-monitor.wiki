@@ -1,3 +1,4 @@
+<!-- Generated from docs/user-guide/subscriptions.md by scripts/generate_wiki_docs.py; do not edit. -->
 # Subscription & AI Tools
 
 AI Usage Monitor supports **7 local coding assistants and AI subscription tools** alongside hosted API providers. A **tool-only setup** requires zero cloud API keys and works as a complete daily quota and activity monitor.

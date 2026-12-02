@@ -1,3 +1,4 @@
+<!-- Generated from docs/user-guide/README.md by scripts/generate_wiki_docs.py; do not edit. -->
 <p align="center">
   <img src="https://raw.githubusercontent.com/wiki/loofiboss-bit/plasma-ai-usage-monitor/images/logo.png" alt="AI Usage Monitor logo" width="140">
 </p>

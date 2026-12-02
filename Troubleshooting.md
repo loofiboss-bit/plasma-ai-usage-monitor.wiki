@@ -1,3 +1,4 @@
+<!-- Generated from docs/user-guide/troubleshooting.md by scripts/generate_wiki_docs.py; do not edit. -->
 # Troubleshooting
 
 Always check the **in-widget recovery screen** or **Settings → Diagnostics** before deleting configuration or reinstalling. Most issues stem from mixed install layers, locked KWallet, or missing provider Admin permissions.

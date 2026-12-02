@@ -1,3 +1,4 @@
+<!-- Generated from docs/user-guide/release-history.md by scripts/generate_wiki_docs.py; do not edit. -->
 # Release History & Roadmap
 
 Track shipped milestones, schema compatibility across upgrades, and what is planned next. For complete commit-level history, see [`CHANGELOG.md`](https://github.com/loofiboss-bit/plasma-ai-usage-monitor/blob/main/CHANGELOG.md) and [GitHub Releases](https://github.com/loofiboss-bit/plasma-ai-usage-monitor/releases).

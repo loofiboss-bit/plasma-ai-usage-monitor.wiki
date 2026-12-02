@@ -1,3 +1,4 @@
+<!-- Generated from docs/user-guide/privacy-and-security.md by scripts/generate_wiki_docs.py; do not edit. -->
 # Privacy & Security
 
 AI Usage Monitor is **local-first**. It has **no telemetry**, no account service, no hosted backend, and no cloud sync.

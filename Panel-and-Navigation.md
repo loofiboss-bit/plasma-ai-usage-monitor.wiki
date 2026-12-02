@@ -1,3 +1,4 @@
+<!-- Generated from docs/user-guide/panel-and-navigation.md by scripts/generate_wiki_docs.py; do not edit. -->
 # Panel & Navigation
 
 AI Usage Monitor is built to behave like a native KDE Plasma 6 control center — fast keyboard navigation, zero popup open delay (`v27.0.0+`), persistent favorites across panel and popup, and direct click-through from desktop notifications.

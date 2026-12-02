@@ -1,3 +1,4 @@
+<!-- Generated from docs/user-guide/installation.md by scripts/generate_wiki_docs.py; do not edit. -->
 # Installation
 
 AI Usage Monitor requires **two matching components**:

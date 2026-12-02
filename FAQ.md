@@ -1,3 +1,4 @@
+<!-- Generated from docs/user-guide/faq.md by scripts/generate_wiki_docs.py; do not edit. -->
 # Frequently Asked Questions (FAQ)
 
 Quick answers to the most common installation, data, privacy, and provider questions.

@@ -1,3 +1,4 @@
+<!-- Generated from docs/user-guide/gallery.md by scripts/generate_wiki_docs.py; do not edit. -->
 # Visual Gallery (v27.0.1)
 
 Every screenshot below was captured natively on **Fedora KDE Plasma 6 (Wayland, Breeze Dark, 100% scale)** from **AI Usage Monitor v27.0.1** using deterministic synthetic data in an isolated session.

@@ -1,3 +1,4 @@
+<!-- Generated from docs/user-guide/coding-sessions.md by scripts/generate_wiki_docs.py; do not edit. -->
 # Coding Sessions & Projects
 
 AI Usage Monitor can maintain a **local, searchable history of reported token usage** from **Codex** and **Claude Code** inside your SQLite v9 database.

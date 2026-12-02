@@ -1,3 +1,4 @@
+<!-- Generated from docs/user-guide/provider-capabilities.md by scripts/generate_wiki_docs.py; do not edit. -->
 # Provider Capabilities (Catalog v7)
 
 This reference mirrors the shipped **Catalog v7** runtime contract used by AI Usage Monitor `v27.0.1`.
