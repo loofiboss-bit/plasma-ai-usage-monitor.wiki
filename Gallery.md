@@ -1,94 +1,101 @@
-# Visual Gallery: Screen & Feature Walkthrough
+# Visual Gallery (v27.0.1)
 
-The current [AI Usage Monitor v27.0.1 captures](https://github.com/loofiboss-bit/plasma-ai-usage-monitor/tree/v27.0.1/assets/screenshots) use synthetic data in an isolated Fedora Plasma 6 Wayland session. Older images remain as historical examples. Use the [installation guide](Installation) and [first setup](Getting-Started) for the current steps.
+Every screenshot below was captured natively on **Fedora KDE Plasma 6 (Wayland, Breeze Dark, 100% scale)** from **AI Usage Monitor v27.0.1** using deterministic synthetic data in an isolated session.
 
----
-
-## 1. Overview & Desktop Integration
-
-| Overview Popup | Compact Panel (Lowest Quota) | Full Panel View |
-| :---: | :---: | :---: |
-| <img src="https://raw.githubusercontent.com/wiki/loofiboss-bit/plasma-ai-usage-monitor/images/overview-popup.png" width="360" alt="Overview Popup"> | <img src="https://raw.githubusercontent.com/wiki/loofiboss-bit/plasma-ai-usage-monitor/images/panel-lowest-quota.png" width="360" alt="Panel Lowest Quota"> | <img src="https://raw.githubusercontent.com/wiki/loofiboss-bit/plasma-ai-usage-monitor/images/panel-view.png" width="360" alt="Panel View"> |
-| **Main Overview Popup:** Action-first Daily Focus, lowest live quota percentage, reset countdowns, and categorized source list. | **Compact Panel (Lowest Quota):** Displays the smallest remaining percentage among live synchronized quota windows. | **Full Panel View:** Displays active sources and primary spend currency directly on the Plasma taskbar. |
+> [!TIP]
+> Click any linked guide heading to jump straight to setup steps and behavioral contracts for that screen.
 
 ---
 
-## 2. Onboarding & First-Run Setup
+## 1. Plasma 6 Panel & Overview
 
-| Guided First Success | Verified Success Feedback |
-| :---: | :---: |
-| <img src="https://raw.githubusercontent.com/wiki/loofiboss-bit/plasma-ai-usage-monitor/images/guided-first-success.png" width="480" alt="Guided First Success"> | <img src="https://raw.githubusercontent.com/wiki/loofiboss-bit/plasma-ai-usage-monitor/images/verified-success.png" width="480" alt="Verified Success"> |
-| **Guided First Success Wizard:** Step-by-step onboarding assisting new users in selecting and verifying their first source. | **Verification Confirmation:** Instant validation of API credentials, endpoint latency, and returned capability level. |
-
----
-
-## 3. Provider Configuration & Intelligence
-
-| Provider Settings | Provider Intelligence |
-| :---: | :---: |
-| <img src="https://raw.githubusercontent.com/wiki/loofiboss-bit/plasma-ai-usage-monitor/images/provider-settings.png" width="480" alt="Provider Settings"> | <img src="https://raw.githubusercontent.com/wiki/loofiboss-bit/plasma-ai-usage-monitor/images/provider-intelligence.png" width="480" alt="Provider Intelligence"> |
-| **Provider Configuration:** Manage API tokens, configure custom base URLs, and stage credential changes safely. | **Provider Intelligence View:** Real-time visibility into endpoint status, roundtrip latency, and model availability. |
-
----
-
-## 4. Local Coding Assistants & Tool-Only Mode
-
-| Tool-Only Setup | Quota Reset State |
-| :---: | :---: |
-| <img src="https://raw.githubusercontent.com/wiki/loofiboss-bit/plasma-ai-usage-monitor/images/tool-only-overview.png" width="480" alt="Tool-Only Overview"> | <img src="https://raw.githubusercontent.com/wiki/loofiboss-bit/plasma-ai-usage-monitor/images/quota-reset-state.png" width="480" alt="Quota Reset State"> |
-| **Tool-Only Mode:** Monitor local coding assistants (Antigravity 2.x, Claude Code, Codex) with zero cloud API keys required. | **Live Quota Windows:** Dynamic countdowns for Antigravity's 5-hour rolling bucket and weekly quota buckets. |
-
----
-
-## 5. Source Inspection & Alert States
-
-| Source Detail Inspection | Critical Attention State |
-| :---: | :---: |
-| <img src="https://raw.githubusercontent.com/wiki/loofiboss-bit/plasma-ai-usage-monitor/images/source-detail.png" width="480" alt="Source Detail"> | <img src="https://raw.githubusercontent.com/wiki/loofiboss-bit/plasma-ai-usage-monitor/images/attention-state.png" width="480" alt="Attention State"> |
-| **Source Detail View:** Displays metric provenance, observation freshness, quota windows, and compatible recent history. | **Attention Alert State:** Highlights impending quota depletion or budget policy overruns for immediate action. |
-
----
-
-## 6. Budget Control & Pacing
+*Guides: [Panel & Navigation](Panel-and-Navigation) · [Getting Started](Getting-Started)*
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/wiki/loofiboss-bit/plasma-ai-usage-monitor/images/budget-control.png" width="600" alt="Budget Control Settings"><br>
-  <i><b>Budget Control Policy Manager:</b> Configure calendar periods (day, ISO week, month, anchored), minor-unit limits, and early warning thresholds.</i>
+  <img src="https://raw.githubusercontent.com/wiki/loofiboss-bit/plasma-ai-usage-monitor/images/panel-lowest-quota-strip.png" alt="Close-up of KDE Plasma 6 panel showing 28% Codex CLI" width="880"><br>
+  <b>Compact Plasma 6 Panel (Close-up):</b> Displays <code>28% · Codex CLI</code> directly on the taskbar in <i>Lowest live quota</i> mode. Scroll to cycle favorites or click to toggle the popup.
+</p>
+
+| Narrow Overview Popup | Full Isolated Plasma Panel |
+| :---: | :---: |
+| <img src="https://raw.githubusercontent.com/wiki/loofiboss-bit/plasma-ai-usage-monitor/images/overview-popup.png" width="420" alt="Narrow Overview popup"> | <img src="https://raw.githubusercontent.com/wiki/loofiboss-bit/plasma-ai-usage-monitor/images/panel-lowest-quota.png" width="480" alt="Full isolated Plasma 6 panel desktop"> |
+| **Overview Popup:** Action-first Daily focus keeping reported spend (`USD 0.42`), local estimates (`18 events`), and balances (`USD 42.75`) strictly separate across **AI tools** and **API services**. | **Desktop Panel Context:** Authentic Wayland Plasma 6 panel capture showing compact quota integration with zero clipping. |
+
+---
+
+## 2. Attention States & Source Inspection
+
+*Guides: [Understanding the Data](Understanding-the-Data) · [API Providers](Providers)*
+
+| Critical Attention State | Source Detail (API Provider) |
+| :---: | :---: |
+| <img src="https://raw.githubusercontent.com/wiki/loofiboss-bit/plasma-ai-usage-monitor/images/attention-state.png" width="480" alt="Critical Codex CLI quota alert in Overview"> | <img src="https://raw.githubusercontent.com/wiki/loofiboss-bit/plasma-ai-usage-monitor/images/source-detail.png" width="480" alt="OpenRouter Source Detail view"> |
+| **Daily Focus Attention:** Critical synchronized quota (`Codex CLI · 4% remaining`) rises to the top with a direct **Open source settings** recovery action. | **Source Detail (OpenRouter):** Budget pacing warning, provider-reported quota window (`37% remaining` with reset countdown), daily cost summary, and expandable **Analysis**, **Data quality**, and **Technical metrics** sections. |
+
+---
+
+## 3. Coding Sessions & Period Comparisons
+
+*Guide: [Coding Sessions & Projects](Coding-Sessions)*
+
+| Coding Sessions in Source Detail | Searchable Session History |
+| :---: | :---: |
+| <img src="https://raw.githubusercontent.com/wiki/loofiboss-bit/plasma-ai-usage-monitor/images/coding-sessions-detail.png" width="480" alt="Codex CLI Source Detail with Coding sessions card"> | <img src="https://raw.githubusercontent.com/wiki/loofiboss-bit/plasma-ai-usage-monitor/images/coding-sessions-history.png" width="480" alt="History Sessions filtered by Codex and gpt-5-codex"> |
+| **Codex CLI Detail:** Live 5-hour quota window (`62% remaining`) paired with compact local session totals (`3 sessions · 34.0 K input · 7.5 K output`) and explicit coverage status. | **History → Sessions:** Searchable project and model choosers (`gpt-5-codex`), compact **Export** button, and right-aligned coverage indicators (`Complete coverage` / `Reported usage data`). |
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/wiki/loofiboss-bit/plasma-ai-usage-monitor/images/coding-sessions-comparison.png" alt="Insights Coding sessions previous-period comparison over 7 completed days" width="760"><br>
+  <b>Insights → Coding sessions (Completed-Period Comparison):</b> Compares the last 7 completed local days against the preceding 7 days with session count, total, input, and output tokens plus per-category <code>reported / missing</code> coverage counts.
 </p>
 
 ---
 
-## 7. Historical Analytics & Time-Series
+## 4. History & Insights (Analyst Engine)
 
-| Interactive History View | Explicit Gap Tracking | Retained History Overview |
-| :---: | :---: | :---: |
-| <img src="https://raw.githubusercontent.com/wiki/loofiboss-bit/plasma-ai-usage-monitor/images/history-view.png" width="360" alt="History View"> | <img src="https://raw.githubusercontent.com/wiki/loofiboss-bit/plasma-ai-usage-monitor/images/history-gap.png" width="360" alt="History Gap"> | <img src="https://raw.githubusercontent.com/wiki/loofiboss-bit/plasma-ai-usage-monitor/images/retained-history.png" width="360" alt="Retained History"> |
-| **History View:** Time-series charts across 24h, 7d, 30d, and 90d intervals. | **Explicit Gaps:** Visualizes offline or suspended workstation periods as genuine gaps instead of false zeros. | **Retained History:** Maintains queryable historical metrics for disabled or inactive providers. |
+*Guides: [History, Insights & Integrations](History-and-Integrations) · [Understanding the Data](Understanding-the-Data#insights-analyst-sample-requirements)*
 
----
+<p align="center">
+  <img src="https://raw.githubusercontent.com/wiki/loofiboss-bit/plasma-ai-usage-monitor/images/history-gap.png" alt="History Usage chart showing explicit missing-data gap for disabled OpenAI source" width="760"><br>
+  <b>History → Usage (Explicit Gaps & Retained History):</b> Retains history for disabled sources (<code>OpenAI — Disabled</code>) and renders missing intervals as real chart gaps instead of fabricated zeros.
+</p>
 
-## 8. Statistical Analyst Engine
-
-| Analyst Dashboard | Sufficient Sample Report | Insufficient Sample Notice |
-| :---: | :---: | :---: |
-| <img src="https://raw.githubusercontent.com/wiki/loofiboss-bit/plasma-ai-usage-monitor/images/analyst-view.png" width="360" alt="Analyst View"> | <img src="https://raw.githubusercontent.com/wiki/loofiboss-bit/plasma-ai-usage-monitor/images/analyst-sufficient.png" width="360" alt="Analyst Sufficient"> | <img src="https://raw.githubusercontent.com/wiki/loofiboss-bit/plasma-ai-usage-monitor/images/analyst-insufficient.png" width="360" alt="Analyst Insufficient"> |
-| **Analyst Heatmap:** Daily activity intensity matrix and cost driver breakdown. | **Sufficient Sample Analysis:** Summarizes 30-day trends, variance, and top drivers when data criteria are met. | **Sample Gate Notice:** Clearly states observed vs. required days to avoid misleading early projections. |
-
----
-
-## 9. Diagnostics & Recovery
-
-| General Settings & Diagnostics | In-Widget Plugin Recovery Screen |
+| Insights (Sufficient Coverage) | Insights (Insufficient Samples) |
 | :---: | :---: |
-| <img src="https://raw.githubusercontent.com/wiki/loofiboss-bit/plasma-ai-usage-monitor/images/settings-view.png" width="480" alt="Settings & Diagnostics"> | <img src="https://raw.githubusercontent.com/wiki/loofiboss-bit/plasma-ai-usage-monitor/images/plugin-recovery.png" width="480" alt="Plugin Recovery"> |
-| **Diagnostics & Settings:** Inspect frontend/plugin layer versions, KWallet state, database integrity, and export support logs. | **Plugin Recovery Screen:** Gracefully guides users if the QML frontend is installed without the compiled C++ library. |
+| <img src="https://raw.githubusercontent.com/wiki/loofiboss-bit/plasma-ai-usage-monitor/images/analyst-sufficient.png" width="480" alt="Insights view with 20 of 30 days recorded and Budget pacing"> | <img src="https://raw.githubusercontent.com/wiki/loofiboss-bit/plasma-ai-usage-monitor/images/analyst-insufficient.png" width="480" alt="Insights view explaining unavailable results with 1 of 30 days recorded"> |
+| **Sufficient Sample Report:** Displays Period summary (`20 of 30 days recorded`), Budget pacing (`Spent`, `Remaining`, `Safe today`, evidence grade), and **Spend trend** chart with clean Breeze card borders. | **Honest Sample Gate:** With only `1 of 30 days recorded`, Insights explicitly explains that derived metrics are unavailable instead of rendering misleading zeros. |
 
 ---
 
-## 10. Searchable Session History & Coding Projects (V25)
+## 5. Onboarding & Native Plugin Recovery
 
-| Coding Sessions History | Coding Session Detail |
+*Guides: [Getting Started](Getting-Started) · [Installation](Installation) · [Troubleshooting](Troubleshooting)*
+
+| Guided First Success | Native Plugin Recovery Screen |
 | :---: | :---: |
-| <img src="https://raw.githubusercontent.com/wiki/loofiboss-bit/plasma-ai-usage-monitor/images/coding-sessions-history.png" width="480" alt="Coding Sessions History"> | <img src="https://raw.githubusercontent.com/wiki/loofiboss-bit/plasma-ai-usage-monitor/images/coding-sessions-detail.png" width="480" alt="Coding Session Detail"> |
-| **Session History Search:** Search local projects, reported models, and filter by custom local date ranges across Codex and Claude Code. | **Session Detail Breakdown:** Inspect granular token consumption, model choices, duration, and export exact filtered datasets to JSON/CSV. |
+| <img src="https://raw.githubusercontent.com/wiki/loofiboss-bit/plasma-ai-usage-monitor/images/guided-first-success.png" width="480" alt="Guided first success step 2 source chooser"> | <img src="https://raw.githubusercontent.com/wiki/loofiboss-bit/plasma-ai-usage-monitor/images/plugin-recovery.png" width="480" alt="Native plugin recovery screen showing version mismatch and 5-line bootstrap report"> |
+| **Guided First Success (Full Height):** Ranks reporting and gateway sources ahead of connectivity-only checks with transparent capability descriptions. | **Plugin Recovery:** Gracefully detects frontend/plugin mismatches (`27.0.1` vs. older plugin), links to platform-neutral install instructions, and provides a 5-line redacted bootstrap support report. |
 
+---
+
+## 6. Settings & Configuration Pages
+
+*Guides: [API Providers](Providers) · [Budget Control & Runway](Runway-Guardrails) · [History, Insights & Integrations](History-and-Integrations)*
+
+| Sources (AI Tools & API Services) | Budget Control (Staged Policy Editor) |
+| :---: | :---: |
+| <img src="https://raw.githubusercontent.com/wiki/loofiboss-bit/plasma-ai-usage-monitor/images/provider-settings.png" width="480" alt="Settings Sources view"> | <img src="https://raw.githubusercontent.com/wiki/loofiboss-bit/plasma-ai-usage-monitor/images/budget-control.png" width="480" alt="Settings Budget Control view"> |
+| **Settings → Sources:** Unified list of all 25 sources (7 AI tools + 18 API services) with search, filters, full-width section dividers, and collapsible Browser sync. | **Settings → Budget Control:** Scoped/aggregate policies, clean Breeze `Currency` combo box, IANA time zones, snooze control, and live threshold preview bar. |
+
+| General (Panel Display & Refresh) | Alerts (Thresholds & Notifications) |
+| :---: | :---: |
+| <img src="https://raw.githubusercontent.com/wiki/loofiboss-bit/plasma-ai-usage-monitor/images/settings-general.png" width="480" alt="Settings General view"> | <img src="https://raw.githubusercontent.com/wiki/loofiboss-bit/plasma-ai-usage-monitor/images/settings-alerts.png" width="480" alt="Settings Alerts view"> |
+| **Settings → General:** Default refresh interval, all 8 compact panel display modes, panel source scope (favorites/all/single), and Advanced scheduling toggle. | **Settings → Alerts:** Global alert switch, rate-limit Warning/Critical sliders, notification event toggles (including *Quota reset ready* and *Favorites only for warnings*), per-tool toggles, and webhooks. |
+
+| History (SQLite, Sessions & Exports) | Diagnostics (Readiness & Data Trust) |
+| :---: | :---: |
+| <img src="https://raw.githubusercontent.com/wiki/loofiboss-bit/plasma-ai-usage-monitor/images/settings-history.png" width="480" alt="Settings History view"> | <img src="https://raw.githubusercontent.com/wiki/loofiboss-bit/plasma-ai-usage-monitor/images/settings-diagnostics.png" width="480" alt="Settings Diagnostics view"> |
+| **Settings → History:** SQLite history switch, independent Codex & Claude Code session opt-ins, live scan/coverage status, **Project aliases**, scheduled exports, and Prometheus endpoint controls. | **Settings → Diagnostics:** Source recovery status, Data trust catalog evidence with official vendor reference buttons, install-layer inspection, config backup/import, and redacted support report. |
+
+---
+
+**Next step:** [Installation](Installation) · [Getting Started](Getting-Started) · [Provider Capabilities](Provider-Capabilities)
