@@ -1,8 +1,6 @@
 # Visual Gallery: Screen & Feature Walkthrough
 
-This gallery combines the ten canonical **AI Usage Monitor v21.0.1** release captures with older historical views. Screenshots outside the canonical set may not show the latest behavior; use the task-based guide pages for current behavior.
-
-All screenshots were captured under KDE Plasma 6 running the Breeze Dark theme with 100% display scaling.
+The current [AI Usage Monitor v27.0.0 captures](https://github.com/loofiboss-bit/plasma-ai-usage-monitor/tree/v27.0.0/assets/screenshots) use synthetic data in an isolated Fedora Plasma 6 Wayland session. Older images remain as historical examples. Use the [installation guide](Installation) and [first setup](Getting-Started) for the current steps.
 
 ---
 
